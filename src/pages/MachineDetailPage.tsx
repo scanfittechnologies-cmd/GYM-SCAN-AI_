@@ -12,7 +12,9 @@ import {
   BookOpen, 
   Camera, 
   RotateCcw, 
-  Sliders 
+  Sliders, 
+  CheckCircle2, 
+  XCircle 
 } from 'lucide-react';
 import { MachineImageGallery } from '../components/machines/MachineImageGallery';
 import { ExerciseDetailModal } from '../components/machines/ExerciseDetailModal';
@@ -63,7 +65,7 @@ export const MachineDetailPage: React.FC<MachineDetailPageProps> = ({
   } = useGym();
 
   const { requireAuth } = useSoftGate();
-  const [activeTab, setActiveTab] = useState<'adjustments' | 'exercises'>('adjustments');
+  const [activeTab, setActiveTab] = useState<'overview' | 'adjustments' | 'exercises' | 'mistakes'>('overview');
   const [showReportModal, setShowReportModal] = useState(false);
   const [selectedExercise, setSelectedExercise] = useState<MachineExercise | null>(null);
 
@@ -71,7 +73,7 @@ export const MachineDetailPage: React.FC<MachineDetailPageProps> = ({
   useEffect(() => {
     if (machine?.id) {
       window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-      setActiveTab('adjustments');
+      setActiveTab('overview');
     }
   }, [machine?.id]);
 
@@ -253,14 +255,16 @@ export const MachineDetailPage: React.FC<MachineDetailPageProps> = ({
         </div>
       </div>
 
-      {/* ── 3. Sub-Navigation Tabs (Concise Labels: Adjustments, Exercises) ── */}
+      {/* ── 3. Sub-Navigation Tabs (Concise Labels: Steps, Adjustments, Exercises, Mistakes) ── */}
       <div className="flex flex-col gap-3">
         <div 
-          className="w-full grid grid-cols-2 gap-1.5 bg-[#101211] p-1 rounded-2xl border border-[#222624]"
+          className="w-full grid grid-cols-4 gap-1.5 bg-[#101211] p-1 rounded-2xl border border-[#222624]"
         >
           {[
+            { id: 'overview', label: 'Steps' },
             { id: 'adjustments', label: 'Adjustments' },
             { id: 'exercises', label: 'Exercises' },
+            { id: 'mistakes', label: 'Mistakes' },
           ].map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -283,7 +287,132 @@ export const MachineDetailPage: React.FC<MachineDetailPageProps> = ({
         {/* ── 4. Sub-Tab Content Panels ── */}
         <div className="w-full">
           
-          {/* TAB 1: ADJUSTMENTS (Machine Adjustment Instructions) */}
+          {/* TAB 1: STEPS (ONLY Step-by-Step Usage cards 1, 2, 3, 4) */}
+          {activeTab === 'overview' && (() => {
+            const getCategoryTailoredExecution = (category: string, primaryMuscles: string[] = [], name: string = '') => {
+              const cat = (category || '').toLowerCase();
+              const muscles = (primaryMuscles || []).join(' ').toLowerCase();
+              const n = (name || '').toLowerCase();
+
+              if (cat.includes('chest') || muscles.includes('pectoral') || cat.includes('shoulder') || muscles.includes('deltoid')) {
+                return {
+                  title: 'Press & Protect Rotator Cuffs',
+                  description: 'Press firmly through palms in a converging arc without locking elbows harshly; keep wrists rigid and maintain a 45–60° elbow angle to torso to safeguard shoulder joints.'
+                };
+              }
+              if (cat.includes('back') || muscles.includes('lat') || muscles.includes('rhomboid') || muscles.includes('trapezius')) {
+                return {
+                  title: 'Drive Elbows & Squeeze Scapulae',
+                  description: 'Lead the movement by driving elbows downward and back toward ribs; squeeze shoulder blades together for 1s at peak contraction and resist over 3s.'
+                };
+              }
+              if (cat.includes('leg') || muscles.includes('quad') || muscles.includes('hamstring') || muscles.includes('glute') || muscles.includes('calf')) {
+                return {
+                  title: 'Midfoot Drive & Joint Protection',
+                  description: 'Drive through midfoot and heels through a controlled 90° range of motion; never violently hyperextend or lock knees at top and maintain knee-toe alignment.'
+                };
+              }
+              if (cat.includes('arm') || muscles.includes('bicep') || muscles.includes('tricep') || n.includes('curl') || n.includes('extension') || n.includes('dip')) {
+                return {
+                  title: 'Fixed Pivots & Peak Squeeze',
+                  description: 'Pin your elbows firmly in place as fixed pivot points; squeeze target biceps or triceps intensely for 1 full second at peak contraction and resist momentum on reset.'
+                };
+              }
+              if (cat.includes('cardio') || n.includes('treadmill') || n.includes('bike') || n.includes('rower') || n.includes('climber')) {
+                return {
+                  title: 'Cadence Flow & Posture Ramp',
+                  description: 'Maintain tall upright spine and relaxed shoulders; begin at a light baseline pace and gradually ramp up speed and resistance while synchronizing breathing cycles.'
+                };
+              }
+              if (cat.includes('core') || muscles.includes('abdominis') || muscles.includes('oblique')) {
+                return {
+                  title: 'Rib-to-Pelvis Flexion & Hold',
+                  description: 'Exhale and curl your ribcage down toward your pelvic line strictly using abdominal flexion; hold the peak contraction for 2s without straining your neck.'
+                };
+              }
+              return {
+                title: 'Controlled Execution & Squeeze',
+                description: 'Initiate deliberate muscular contraction through full range of motion; pause for 1s at peak tension and control the 3-second negative return under active control.'
+              };
+            };
+
+            const categoryExec = getCategoryTailoredExecution(machine.category, machine.primaryMuscles, machine.name);
+
+            const displaySteps = machine.steps && machine.steps.length > 0
+              ? machine.steps.map((step, idx) => {
+                  if (idx === 3 && (!step.description || step.description.length < 20)) {
+                    return {
+                      ...step,
+                      stage: 'Execute',
+                      icon: step.icon || '💥',
+                      title: step.title || categoryExec.title,
+                      description: categoryExec.description,
+                    };
+                  }
+                  return step;
+                })
+              : [
+                  {
+                    stage: 'Setup',
+                    icon: '🪑',
+                    title: 'Machine Setup & Anchoring',
+                    description: machine.setupInstructions?.[0] || 'Adjust machine seat, pads, or cables to fit your body height and natural joint alignment.'
+                  },
+                  {
+                    stage: 'Adjust',
+                    icon: '🎯',
+                    title: 'Select Resistance & Pins',
+                    description: machine.setupInstructions?.[1] || 'Insert selector pin into weight stack or load weight plates suited to your current strength level.'
+                  },
+                  {
+                    stage: 'Position',
+                    icon: '🧘',
+                    title: 'Body Stance & Core Brace',
+                    description: machine.setupInstructions?.[2] || 'Sit or stand with torso braced, feet planted flat on floor, and grip handles securely.'
+                  },
+                  {
+                    stage: 'Execute',
+                    icon: '💥',
+                    title: categoryExec.title,
+                    description: categoryExec.description
+                  }
+                ];
+
+            return (
+              <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-2.5">
+                  {displaySteps.map((step, idx) => (
+                    <div
+                      key={idx}
+                      className="bg-[#141716] border border-[#222624] hover:border-[#22C55E]/30 rounded-2xl p-4 flex flex-col gap-2.5 transition-all"
+                    >
+                      {/* Step Header */}
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-7 h-7 rounded-full bg-[#0A0C0B] border border-[#222624] text-xs font-black text-[#22C55E] flex items-center justify-center shrink-0">
+                            {idx + 1}
+                          </span>
+                          <span className="text-base font-semibold text-white tracking-tight">
+                            {step.title}
+                          </span>
+                        </div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#22C55E] bg-[#22C55E]/10 border border-[#22C55E]/20 px-2 py-0.5 rounded-md">
+                          {step.stage || `Step ${idx + 1}`}
+                        </span>
+                      </div>
+
+                      {/* Description with readable text-[15px] and bold scannable physical cues */}
+                      <p className="text-[15px] text-gray-200 leading-relaxed break-words pl-9">
+                        {formatInstructionText(step.description)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* TAB 2: ADJUSTMENTS (ONLY Machine Adjustment Instructions) */}
           {activeTab === 'adjustments' && (
             <div className="bg-[#141716] border border-[#222624] rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
               <div className="flex items-center gap-2">
@@ -406,6 +535,68 @@ export const MachineDetailPage: React.FC<MachineDetailPageProps> = ({
               )}
             </div>
           )}
+
+          {/* TAB 4: MISTAKES (ONLY Common Mistakes & Fixes) */}
+          {activeTab === 'mistakes' && (() => {
+            const mistakesList = machine.commonMistakes && machine.commonMistakes.length > 0
+              ? machine.commonMistakes
+              : [
+                  {
+                    mistake: 'Using momentum or torso swinging to heave the weight',
+                    fix: 'Lock your core solid, maintain neutral spine, and isolate the target muscles with zero swinging.',
+                    correction: 'Lock your core solid, maintain neutral spine, and isolate the target muscles with zero swinging.'
+                  },
+                  {
+                    mistake: 'Letting weight stack slam down uncontrollably',
+                    fix: 'Control the 3-second eccentric return so the weight stack hovers smoothly without slamming.',
+                    correction: 'Control the 3-second eccentric return so the weight stack hovers smoothly without slamming.'
+                  }
+                ];
+
+            return (
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-base font-semibold text-white tracking-tight">
+                    Common Mistakes & Fixes
+                  </h3>
+                  <span className="text-[11px] font-semibold text-[#FF6B81] bg-[#FF6B81]/10 border border-[#FF6B81]/25 px-2.5 py-0.5 rounded-full">
+                    Form Check
+                  </span>
+                </div>
+
+                <div className="flex flex-col gap-3">
+                  {mistakesList.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="bg-[#141716] border border-[#222624] rounded-2xl p-4 flex flex-col gap-3"
+                    >
+                      {/* Mistake callout */}
+                      <div className="bg-[#101211] border border-[#FF6B81]/30 p-3 rounded-xl flex flex-col gap-1.5">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#FF6B81] flex items-center gap-1.5">
+                          <XCircle size={14} />
+                          Mistake #{idx + 1}
+                        </span>
+                        <p className="text-[15px] font-medium text-[#FCA5A5] leading-relaxed">
+                          {item.mistake}
+                        </p>
+                      </div>
+
+                      {/* Correct form callout */}
+                      <div className="bg-[#101211] border border-[#22C55E]/30 p-3 rounded-xl flex flex-col gap-1.5">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#22C55E] flex items-center gap-1.5">
+                          <CheckCircle2 size={14} />
+                          Correct Form
+                        </span>
+                        <p className="text-[15px] font-medium text-gray-200 leading-relaxed">
+                          {formatInstructionText(item.fix || item.correction || '')}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
 
         </div>
       </div>
