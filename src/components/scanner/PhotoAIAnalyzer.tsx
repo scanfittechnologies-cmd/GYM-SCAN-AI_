@@ -1399,30 +1399,6 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
 
       {/* 8. STATE: MACHINE_IDENTIFIED — Full Post-Scan Result View */}
       {analysisCompleted && visionOutput && (visionOutput.result_status === 'MACHINE_IDENTIFIED' || visionOutput.result_status === 'confirmed_candidate') && possibleMatches.length > 0 && selectedMatch && (() => {
-        // Pull real data from the matched machine + vision output
-        const rawSetupSteps = (selectedMatch.setupInstructions && selectedMatch.setupInstructions.length > 0)
-          ? selectedMatch.setupInstructions
-          : ((visionOutput.setupSteps && visionOutput.setupSteps.length > 0)
-              ? visionOutput.setupSteps
-              : ((visionOutput.setupGuide && visionOutput.setupGuide.length > 0)
-                  ? visionOutput.setupGuide
-                  : [
-                      'Adjust seat height so the pivot aligns with your working joint.',
-                      'Select an appropriate warm-up resistance on the weight stack.',
-                      'Grip handles or position pads comfortably before starting.'
-                    ]));
-        const setupSteps: string[] = rawSetupSteps || [];
-        const formCues = selectedMatch.movementGuidance?.length > 0
-          ? selectedMatch.movementGuidance
-          : [
-              'Maintain flat back against pad, chest lifted, and core braced.',
-              'Move through full range of motion without slamming weight plates.',
-              'Exhale on the exertion stroke; inhale slowly on the eccentric return.'
-            ];
-        const mistakes = selectedMatch.commonMistakes?.length > 0
-          ? selectedMatch.commonMistakes
-          : [{ mistake: 'Using excessive momentum or arching spine off backrest.', fix: 'Control the weight; keep posture stable.' },
-             { mistake: 'Locking out joints forcefully at end range.', fix: 'Stop just short of full lock-out.' }];
         const confidence = visionOutput.confidence ?? 90;
         const primaryMuscle = selectedMatch.primaryMuscles?.[0] || selectedMatch.category;
         const matchFeatures = possibleMatches[0]?.matchingFeatures || [];
@@ -1504,59 +1480,6 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
                 <p className="text-[11px] text-[#9CA3AF] leading-snug mt-0.5">{selectedMatch.tagline}</p>
               )}
             </div>
-          </div>
-
-          {/* ── Workout Guide Cards ── */}
-
-          {/* Setup Guide */}
-          <div className="bg-[#141716] border border-[#222624] rounded-2xl p-4 flex flex-col gap-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-                Setup Guide
-              </span>
-              <span className="text-[10px] text-[#6B7280] font-semibold">{setupSteps.length} steps</span>
-            </div>
-            <div className="flex flex-col gap-2 text-xs text-[#CBD5E1]">
-              {setupSteps.slice(0, 5).map((step, idx) => (
-                <div key={idx} className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[#0A0C0B] border border-[#222624] text-[10px] font-bold text-[#22C55E] flex items-center justify-center shrink-0 mt-0.5">{idx + 1}</span>
-                  <span className="leading-snug">{step}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Form & Execution Cues */}
-          <div className="bg-[#141716] border border-[#222624] rounded-2xl p-4 flex flex-col gap-2.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-              Form & Execution
-            </span>
-            <ul className="flex flex-col gap-2 text-xs text-[#CBD5E1] list-none pl-0">
-              {formCues.slice(0, 5).map((cue, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <span className="text-[#22C55E] mt-0.5 shrink-0">•</span>
-                  <span className="leading-snug">{cue}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Common Mistakes */}
-          <div className="bg-[#141716] border border-[#222624] rounded-2xl p-4 flex flex-col gap-2.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#FF6B81] flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B81]" />
-              Common Mistakes
-            </span>
-            <ul className="flex flex-col gap-2 text-xs text-[#9CA3AF] list-none pl-0">
-              {mistakes.slice(0, 4).map((m, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <span className="text-[#FF6B81] mt-0.5 shrink-0">✕</span>
-                  <span className="leading-snug">{typeof m === 'string' ? m : m.mistake}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* AI Match Verification Note */}
