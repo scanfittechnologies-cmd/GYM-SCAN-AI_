@@ -188,6 +188,16 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onSelectMachine, onNav
             </div>
           </div>
 
+          {/* Beta Feedback Link */}
+          <div className="pt-1 pb-2 flex justify-center items-center">
+            <a
+              href="mailto:support@scanfit.app?subject=ScanFit%20Beta%20Feedback"
+              className="text-xs text-[#9CA3AF] hover:text-[#22C55E] underline underline-offset-4 transition-colors"
+            >
+              Beta: report an issue
+            </a>
+          </div>
+
         </div>
       )}
 

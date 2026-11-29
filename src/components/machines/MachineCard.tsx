@@ -101,12 +101,12 @@ export const MachineCard: React.FC<MachineCardProps> = ({ machine: rawMachine, o
       {/* ── Machine Information ── */}
       <div className="p-3.5 flex flex-col justify-between gap-2.5 flex-1 bg-[#14161A]">
         <div>
-          <h3 className="text-sm font-bold text-white tracking-tight line-clamp-1 group-hover:text-[#E2FF32] transition-colors">
+          <h3 className="text-sm font-bold text-white tracking-tight line-clamp-1 group-hover:text-[#22C55E] transition-colors">
             {machine.name}
           </h3>
-          <p className="text-xs text-[#9CA3AF] mt-1 line-clamp-1 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E2FF32]" />
-            <span>{machine.primaryMuscles[0]?.split('(')[0].trim() || machine.category}</span>
+          <p className="text-xs text-[#9CA3AF] mt-1 line-clamp-1 flex items-center gap-1.5" title={machine.primaryMuscles[0] || machine.category}>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+            <span>{machine.primaryMuscles[0] || machine.category}</span>
           </p>
         </div>
 

@@ -59,7 +59,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectMachine 
           </button>
 
           <button
-            onClick={() => onNavigate('scan', 'photo')}
+            onClick={() => onNavigate('scan', 'upload')}
             className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#141716]/95 hover:bg-[#1C201E] active:scale-98 transition-all border border-[#222624] text-white font-semibold text-xs cursor-pointer"
           >
             <Upload size={15} strokeWidth={2.2} />
@@ -88,7 +88,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectMachine 
           {displayDiscoverMachines.map((machine) => {
             const photos = getMachinePhotos(machine.id);
             const photoUrl = machine.frontReferenceImage || photos?.front || 'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=400&q=80';
-            const targetMuscle = machine.primaryMuscles[0]?.split('(')[0].trim() || machine.category;
+            const targetMuscle = machine.primaryMuscles[0] || machine.category;
 
             return (
               <div

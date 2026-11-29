@@ -7,7 +7,6 @@ import { BottomNav } from './components/layout/BottomNav';
 import { Footer } from './components/layout/Footer';
 import { ToastContainer } from './components/common/ToastContainer';
 import { AuthModal } from './components/auth/AuthModal';
-import { IntroSplash } from './components/common/IntroSplash';
 
 import { LandingPage } from './pages/LandingPage';
 import { PricingPage } from './pages/PricingPage';
@@ -26,9 +25,6 @@ const KNOWN_TABS = ['pricing', 'home', 'scan', 'library', 'activity', 'achieveme
 
 const AppContent: React.FC = () => {
   const { addToast } = useGym();
-  const [showSplash, setShowSplash] = useState<boolean>(() => {
-    return !sessionStorage.getItem('hasSeenIntro');
-  });
   const [currentTab, setCurrentTab] = useState<string>('home');
   const [selectedMachine, setSelectedMachine] = useState<Machine | null>(null);
   const [machineSource, setMachineSource] = useState<'qr' | 'photo' | 'library' | 'activity'>('library');
@@ -75,19 +71,11 @@ const AppContent: React.FC = () => {
     setSelectedMachine(null);
   };
 
-  const handleIntroComplete = () => {
-    sessionStorage.setItem('hasSeenIntro', 'true');
-    setShowSplash(false);
-  };
-
   // Pricing page uses full-width layout without the standard nav padding
   const isFullWidthPage = currentTab === 'pricing';
 
   return (
     <div className="min-h-screen bg-[#0A0C0B] flex flex-col justify-between items-center w-full overflow-x-hidden">
-      {/* Intro Splash Screen */}
-      {showSplash && <IntroSplash onComplete={handleIntroComplete} />}
-
       {/* Centered Mobile App Shell (max-w-[430px]) */}
       <div className="w-full max-w-[430px] min-h-screen bg-[#0A0C0B] flex flex-col relative shadow-2xl border-x border-[#141716] overflow-x-hidden">
         {/* Top Sticky Header */}

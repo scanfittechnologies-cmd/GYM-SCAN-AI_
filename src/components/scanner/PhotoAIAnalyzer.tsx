@@ -375,6 +375,13 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
     }
   }, [isLiveCameraOpen]);
 
+  // Auto-start camera when activeMode is ai_camera and not yet open
+  useEffect(() => {
+    if (currentMode === 'ai_camera' && !isLiveCameraOpen && !uploadedImage && !analyzing) {
+      startLiveCamera();
+    }
+  }, [currentMode, isLiveCameraOpen, uploadedImage, analyzing]);
+
   // Clean up timers & camera stream on unmount
   useEffect(() => {
     return () => {
@@ -772,7 +779,7 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
           </div>
 
           {/* Bottom Shutter & Upload Pill Controls */}
-          <div className="absolute bottom-4 inset-x-0 flex flex-col items-center gap-3 z-20">
+          <div className="absolute bottom-3 inset-x-0 flex flex-col items-center gap-2 z-20 px-4">
             {/* Center Circular Green Shutter Button */}
             <button
               type="button"
@@ -784,13 +791,18 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
               <Camera size={26} strokeWidth={2.4} />
             </button>
 
+            {/* Privacy note right beneath the camera trigger */}
+            <p className="text-[10px] text-gray-400 font-medium text-center select-none bg-[#0A0C0B]/80 px-2.5 py-0.5 rounded-full border border-white/5 backdrop-blur-sm">
+              Photos are processed instantly to identify the machine and are never saved or stored.
+            </p>
+
             {/* Upload Secondary Pill */}
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#141716]/90 border border-[#222624] text-xs font-semibold text-[#9CA3AF] hover:text-white backdrop-blur-md cursor-pointer transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#141716]/90 border border-[#222624] text-[11px] font-semibold text-[#9CA3AF] hover:text-white backdrop-blur-md cursor-pointer transition-colors"
             >
-              <Upload size={13} />
+              <Upload size={12} />
               <span>Upload Photo</span>
             </button>
           </div>
@@ -829,6 +841,10 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
                   <Camera size={18} strokeWidth={2.4} />
                   <span>Open Live Camera</span>
                 </button>
+
+                <p className="text-[10px] text-gray-400 font-medium text-center select-none">
+                  Photos are only used to identify the machine and are never stored.
+                </p>
 
                 <button
                   type="button"
@@ -1401,7 +1417,7 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
           : [{ mistake: 'Using excessive momentum or arching spine off backrest.', fix: 'Control the weight; keep posture stable.' },
              { mistake: 'Locking out joints forcefully at end range.', fix: 'Stop just short of full lock-out.' }];
         const confidence = visionOutput.confidence ?? 90;
-        const primaryMuscle = selectedMatch.primaryMuscles?.[0]?.split('(')[0].trim() || selectedMatch.category;
+        const primaryMuscle = selectedMatch.primaryMuscles?.[0] || selectedMatch.category;
         const matchFeatures = possibleMatches[0]?.matchingFeatures || [];
 
         return (
@@ -1473,7 +1489,7 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
                 </span>
                 {selectedMatch.secondaryMuscles && selectedMatch.secondaryMuscles.length > 0 && (
                   <span className="text-[#9CA3AF] text-[11px]">
-                    • {selectedMatch.secondaryMuscles.slice(0, 3).map(m => m.split('(')[0].trim()).join(', ')}
+                    • {selectedMatch.secondaryMuscles.slice(0, 3).join(', ')}
                   </span>
                 )}
               </div>
@@ -1698,6 +1714,20 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
             >
               Got It
             </button>
+
+            <a
+              href="mailto:support@scanfit.app?subject=ScanFit%20Beta%20Feedback%20-%20Daily%20Limit%20Modal"
+              style={{
+                fontSize: '0.75rem',
+                color: '#94A3B8',
+                textDecoration: 'underline',
+                textUnderlineOffset: '3px',
+                marginTop: '0.25rem',
+                cursor: 'pointer'
+              }}
+            >
+              Beta: report an issue
+            </a>
           </div>
         </div>
       )}

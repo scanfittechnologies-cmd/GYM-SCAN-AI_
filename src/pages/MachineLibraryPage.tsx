@@ -149,7 +149,7 @@ export const MachineLibraryPage: React.FC<MachineLibraryPageProps> = ({ onSelect
             const isVerified = machine.verificationStatus === 'Verified' || photos?.verified === true;
             const heroPhotoUrl = isVerified ? (machine.frontReferenceImage ?? photos?.front ?? null) : null;
             const favorited = isFavorite(machine.id);
-            const primaryMuscle = machine.primaryMuscles[0]?.split('(')[0].trim() || machine.category;
+            const primaryMuscle = machine.primaryMuscles[0] || machine.category;
 
             return (
               <div

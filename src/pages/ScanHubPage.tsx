@@ -82,6 +82,14 @@ export const ScanHubPage: React.FC<ScanHubPageProps> = ({
       >
         Browse Machine Library
       </button>
+
+      {/* Subtle Beta Issue Reporting Link */}
+      <a
+        href="mailto:support@scanfit.app?subject=ScanFit%20Beta%20Feedback%20-%20Daily%20Limit"
+        className="text-[11px] text-[#9CA3AF] hover:text-[#22C55E] underline underline-offset-2 transition-colors mt-2"
+      >
+        Beta: report an issue
+      </a>
     </div>
   );
 
@@ -102,8 +110,8 @@ export const ScanHubPage: React.FC<ScanHubPageProps> = ({
         </h1>
 
         {tier === 'free' ? (
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#141716] border border-[#222624] text-[#22C55E]">
-            {scanCount}/{freeScanLimit}
+          <span className="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-[#141716] border border-[#222624] text-[#22C55E]">
+            {Math.max(0, freeScanLimit - scanCount)} of {freeScanLimit} free scans today
           </span>
         ) : (
           <span className="w-6" />
