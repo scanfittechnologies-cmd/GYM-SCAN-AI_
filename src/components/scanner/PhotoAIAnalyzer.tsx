@@ -78,6 +78,8 @@ interface PhotoAIAnalyzerProps {
   activeMode?: 'qr' | 'ai_camera' | 'upload';
   onModeChange?: (mode: 'qr' | 'ai_camera' | 'upload') => void;
   onScanCredited?: () => void;
+  autoStartCamera?: boolean;
+  autoOpenUpload?: boolean;
 }
 
 export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
@@ -87,7 +89,9 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
   initialMode = 'ai',
   activeMode,
   onModeChange,
-  onScanCredited
+  onScanCredited,
+  autoStartCamera = false,
+  autoOpenUpload = false,
 }) => {
   const { machines, userProfile } = useGym();
   const cameraInputRef = useRef<HTMLInputElement | null>(null);
@@ -375,23 +379,26 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
     }
   }, [isLiveCameraOpen]);
 
-  // Auto-start camera when activeMode is ai_camera and not yet open
-  useEffect(() => {
-    if (currentMode === 'ai_camera' && !isLiveCameraOpen && !uploadedImage && !analyzing) {
-      startLiveCamera();
-    }
-  }, [currentMode, isLiveCameraOpen, uploadedImage, analyzing]);
-
   // Clean up timers & camera stream on unmount
   useEffect(() => {
     return () => {
       if (cooldownIntervalRef.current) clearInterval(cooldownIntervalRef.current);
-      if (activeStreamRef.current) {
-        activeStreamRef.current.getTracks().forEach(track => track.stop());
-        activeStreamRef.current = null;
-      }
+      stopLiveCamera();
     };
-  }, []);
+  }, [stopLiveCamera]);
+
+  // Handle explicit auto-triggers when requested by dashboard action buttons
+  const hasTriggeredInitialActionRef = useRef<boolean>(false);
+  useEffect(() => {
+    if (hasTriggeredInitialActionRef.current) return;
+    if (autoStartCamera && !isLiveCameraOpen && !uploadedImage && !analyzing) {
+      hasTriggeredInitialActionRef.current = true;
+      startLiveCamera();
+    } else if (autoOpenUpload && !uploadedImage && !analyzing) {
+      hasTriggeredInitialActionRef.current = true;
+      fileInputRef.current?.click();
+    }
+  }, [autoStartCamera, autoOpenUpload, isLiveCameraOpen, uploadedImage, analyzing]);
 
   const startCooldown = (delayStrOrSeconds?: string | number | null) => {
     if (cooldownIntervalRef.current) clearInterval(cooldownIntervalRef.current);

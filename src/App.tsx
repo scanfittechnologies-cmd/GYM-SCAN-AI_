@@ -29,6 +29,8 @@ const AppContent: React.FC = () => {
   const [selectedMachine, setSelectedMachine] = useState<Machine | null>(null);
   const [machineSource, setMachineSource] = useState<'qr' | 'photo' | 'library' | 'activity'>('library');
   const [scanInitialMode, setScanInitialMode] = useState<'photo' | 'ai_camera' | 'upload'>('ai_camera');
+  const [autoStartCameraOnScan, setAutoStartCameraOnScan] = useState<boolean>(false);
+  const [autoOpenUploadOnScan, setAutoOpenUploadOnScan] = useState<boolean>(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -53,9 +55,22 @@ const AppContent: React.FC = () => {
     if (targetTab === 'scan') {
       if (scanModeOrMachineId === 'upload') {
         setScanInitialMode('upload');
-      } else {
+        setAutoStartCameraOnScan(false);
+        setAutoOpenUploadOnScan(true);
+      } else if (scanModeOrMachineId === 'ai_camera') {
+        // Explicitly triggered via "Snap Photo" from Dashboard / Hero
         setScanInitialMode('ai_camera');
+        setAutoStartCameraOnScan(true);
+        setAutoOpenUploadOnScan(false);
+      } else {
+        // Tapped from bottom nav / header / generic link — show ready screen with options
+        setScanInitialMode('ai_camera');
+        setAutoStartCameraOnScan(false);
+        setAutoOpenUploadOnScan(false);
       }
+    } else {
+      setAutoStartCameraOnScan(false);
+      setAutoOpenUploadOnScan(false);
     }
     setCurrentTab(targetTab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -125,6 +140,8 @@ const AppContent: React.FC = () => {
               {currentTab === 'scan' && (
                 <ScanHubPage
                   initialMode={scanInitialMode}
+                  autoStartCamera={autoStartCameraOnScan}
+                  autoOpenUpload={autoOpenUploadOnScan}
                   onMachineSelected={handleSelectMachine}
                   onNavigate={handleNavigate}
                 />
