@@ -59,12 +59,15 @@ export const ScanHubPage: React.FC<ScanHubPageProps> = ({
     machine: Machine,
     scanType: 'qr' | 'photo',
     imageUrl?: string,
-    confidence?: number
+    confidence?: number,
+    isSample?: boolean
   ) => {
-    requireAuth(
-      () => recordMachineScan(machine.id, scanType, imageUrl, confidence),
-      'Create a free account to save your scan history and earn discovery XP!'
-    );
+    if (!isSample) {
+      requireAuth(
+        () => recordMachineScan(machine.id, scanType, imageUrl, confidence),
+        'Create a free account to save your scan history and earn discovery XP!'
+      );
+    }
     onMachineSelected(machine, scanType);
   };
 
@@ -135,7 +138,7 @@ export const ScanHubPage: React.FC<ScanHubPageProps> = ({
               setActiveMode(m);
             }
           }}
-          onMachineConfirmed={(m, type, img, conf) => handleScanSuccess(m, type, img, conf)}
+          onMachineConfirmed={(m, type, img, conf, isSample) => handleScanSuccess(m, type, img, conf, isSample)}
           onOpenSettingsDocs={() => onNavigate('profile')}
           onSelectManual={() => onNavigate('library')}
           onScanCredited={incrementScanCount}

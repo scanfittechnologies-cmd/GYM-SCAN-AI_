@@ -71,7 +71,7 @@ export const compressImageIfNeeded = (dataUrl: string): Promise<string> => {
 };
 
 interface PhotoAIAnalyzerProps {
-  onMachineConfirmed: (machine: Machine, scanType: 'photo', imageUrl?: string, confidence?: number) => void;
+  onMachineConfirmed: (machine: Machine, scanType: 'photo', imageUrl?: string, confidence?: number, isSample?: boolean) => void;
   onOpenSettingsDocs: () => void;
   onSelectManual?: () => void;
   initialMode?: 'ai' | 'qr' | 'upload';
@@ -128,6 +128,8 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
   const [analysisCompleted, setAnalysisCompleted] = useState(false);
   const [isTakingLonger, setIsTakingLonger] = useState(false);
   const [activeDebugRecord, setActiveDebugRecord] = useState<AnalysisDebugRecord | null>(null);
+  const [isSampleScan, setIsSampleScan] = useState(false);
+  const sampleTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const stages = [
     '1. Validating image format & preparing request payload...',
@@ -355,6 +357,7 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
     let rawDataUrl = canvas.toDataURL('image/jpeg', 0.92);
 
     stopLiveCamera();
+    setIsSampleScan(false);
 
     setUploadedImage(rawDataUrl);
     setSelectedFileMeta({ name: `live-scan-${Date.now()}.jpg`, size: `${Math.round((rawDataUrl.length * 0.75) / 1024)} KB` });
@@ -383,6 +386,7 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
   useEffect(() => {
     return () => {
       if (cooldownIntervalRef.current) clearInterval(cooldownIntervalRef.current);
+      if (sampleTimeoutRef.current) clearTimeout(sampleTimeoutRef.current);
       stopLiveCamera();
     };
   }, [stopLiveCamera]);
@@ -484,6 +488,7 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
 
   const validateAndProcessFile = async (file: File) => {
     setFileError(null);
+    setIsSampleScan(false);
     setAnalysisCompleted(false);
     setVisionOutput(null);
     setPossibleMatches([]);
@@ -539,6 +544,11 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
 
   const handleRemoveImage = () => {
     cancelTokenRef.current = true;
+    if (sampleTimeoutRef.current) {
+      clearTimeout(sampleTimeoutRef.current);
+      sampleTimeoutRef.current = null;
+    }
+    setIsSampleScan(false);
     setUploadedImage(null);
     setSelectedFileMeta(null);
     setFileError(null);
@@ -553,8 +563,110 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
 
   const handleCancelAnalysis = () => {
     cancelTokenRef.current = true;
+    if (sampleTimeoutRef.current) {
+      clearTimeout(sampleTimeoutRef.current);
+      sampleTimeoutRef.current = null;
+    }
+    setIsSampleScan(false);
     setAnalyzing(false);
     setAnalysisStep('Analysis cancelled by user.');
+  };
+
+  const handleTrySampleScan = () => {
+    if (analyzing) return;
+    stopLiveCamera();
+    if (sampleTimeoutRef.current) {
+      clearTimeout(sampleTimeoutRef.current);
+      sampleTimeoutRef.current = null;
+    }
+
+    const legPressMachine: Machine = machines.find(m => m.id === 'leg-press-45') || {
+      id: 'leg-press-45',
+      name: 'Leg Press Machine',
+      alternativeNames: ['45-Degree Leg Press', 'Incline Sled Leg Press', 'Linear Leg Press'],
+      category: 'Legs',
+      tagline: 'Heavy compound lower body pressing without spinal axial loading',
+      difficulty: 'Beginner',
+      primaryMuscles: ['Quads, Glutes & Hamstrings'],
+      secondaryMuscles: ['Adductors', 'Calves'],
+      equipmentType: 'Plate-Loaded',
+      qrCodeId: 'GYM-LEG-03',
+      matchKeywords: ['leg press', '45 leg press', 'sled press'],
+      imageSvg: 'leg-press',
+      description: 'Builds overall lower body strength across quads and glutes while supporting your lower back.',
+      visualCharacteristics: [
+        '45-degree angled track with roller bearings',
+        'Large textured steel footplate',
+        'Reclined seat with side safety lockout handles',
+        'Side Olympic plate storage horns'
+      ],
+      frontReferenceImage: '/sample-leg-press.png',
+      setupInstructions: [],
+      movementGuidance: [],
+      commonMistakes: [],
+      safetyReminders: [],
+      tutorialSteps: [],
+      verificationStatus: 'Verified'
+    };
+
+    cancelTokenRef.current = false;
+    setFileError(null);
+    setCameraError(null);
+    setActiveDebugRecord(null);
+    setPossibleMatches([]);
+    setSelectedMatch(null);
+    setVisionOutput(null);
+    setAnalysisCompleted(false);
+    setIsSampleScan(true);
+    setSelectedFileMeta(null);
+    setUploadedImage('/sample-leg-press.png');
+    setAnalyzing(true);
+    setCurrentStageIndex(0);
+    setAnalysisStep('Analyzing sample leg press machine...');
+
+    sampleTimeoutRef.current = setTimeout(() => {
+      sampleTimeoutRef.current = null;
+      if (cancelTokenRef.current) return;
+
+      const sampleFeatures = sanitizeMatchReasons(
+        legPressMachine.visualCharacteristics || [
+          '45-degree angled track with roller bearings',
+          'Large textured steel footplate',
+          'Reclined seat with side safety lockout handles',
+          'Side Olympic plate storage horns'
+        ]
+      );
+
+      setSelectedMatch(legPressMachine);
+      setPossibleMatches([
+        {
+          machine: legPressMachine,
+          matchingFeatures: sampleFeatures,
+          notes: 'Sample scan preview using Leg Press Machine.'
+        }
+      ]);
+      setVisionOutput({
+        equipmentVisible: true,
+        equipment_detected: true,
+        imageQuality: 'good',
+        machineIdentified: true,
+        machineName: legPressMachine.name,
+        machineCategory: legPressMachine.category,
+        equipment_category: legPressMachine.category,
+        possible_machine_name: legPressMachine.name,
+        confidence: 98,
+        possibleMatches: [{ name: legPressMachine.name, confidence: 98 }],
+        alternative_matches: [],
+        visualFeatures: sampleFeatures,
+        visible_features: sampleFeatures,
+        primaryMuscles: legPressMachine.primaryMuscles,
+        setupSteps: legPressMachine.setupInstructions || [],
+        needs_more_photos: false,
+        result_status: 'MACHINE_IDENTIFIED'
+      });
+      setAnalyzing(false);
+      setAnalysisCompleted(true);
+    }, 500);
   };
 
   const triggerRealVisionAnalysis = async (imgDataUrl?: string) => {
@@ -717,17 +829,20 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
 
   const handleConfirmAndProceed = () => {
     if (!selectedMatch) return;
-    if (activeDebugRecord) {
+    if (activeDebugRecord && !isSampleScan) {
       markAnalysisDebugRecordConfirmed(activeDebugRecord.analysisId);
     }
     const ephemeralImg = uploadedImage;
+    const sampleMode = isSampleScan;
     // Release ephemeral captured image immediately to clear from memory/state
     setUploadedImage(null);
+    setIsSampleScan(false);
     onMachineConfirmed(
       selectedMatch,
       'photo',
       ephemeralImg || undefined,
-      (visionOutput?.confidence || 90) / 100
+      (visionOutput?.confidence || 90) / 100,
+      sampleMode
     );
   };
 
@@ -864,6 +979,23 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
               </div>
             </div>
           )}
+
+          {/* Subtle "Try with a sample" trigger below main camera/upload actions */}
+          <div className="flex justify-center pt-0.5">
+            <button
+              type="button"
+              onClick={handleTrySampleScan}
+              disabled={analyzing}
+              className="group inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-[#141716] border border-[#222624] hover:border-[#22C55E]/40 text-xs font-medium text-[#9CA3AF] hover:text-white transition-all cursor-pointer active:scale-[0.98]"
+            >
+              <img
+                src="/sample-leg-press.png"
+                alt="Sample leg press machine"
+                className="w-6 h-6 rounded-full object-cover border border-[#222624] shrink-0"
+              />
+              <span>Try with a sample</span>
+            </button>
+          </div>
         </div>
       ) : null}
 
@@ -928,7 +1060,7 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
         </div>
       )}
 
-      {analyzing && (
+      {analyzing && !isSampleScan && (
         <div style={{
           background: 'rgba(11, 15, 23, 0.85)',
           border: '1px solid rgba(0, 245, 155, 0.25)',
@@ -977,7 +1109,7 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
         </div>
       )}
 
-      {uploadedImage && (
+      {uploadedImage && !isSampleScan && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
           {selectedFileMeta && (
             <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>
@@ -1411,6 +1543,7 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
             <button
               type="button"
               onClick={() => {
+                setIsSampleScan(false);
                 setAnalysisCompleted(false);
                 setVisionOutput(null);
                 setUploadedImage(null);
@@ -1423,7 +1556,10 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => fileInputRef.current?.click()}
+              onClick={() => {
+                setIsSampleScan(false);
+                fileInputRef.current?.click();
+              }}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141716] border border-[#222624] text-[11px] font-semibold text-[#9CA3AF] hover:text-white cursor-pointer transition-colors"
             >
               <Upload size={13} />
@@ -1454,9 +1590,16 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
                 <span className="text-[11px] font-bold text-[#22C55E]">{confidence}% Match</span>
               </div>
 
-              {/* Category pill */}
-              <div className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-[#0A0C0B]/80 border border-[#222624] text-[10px] font-semibold text-[#9CA3AF]">
-                {selectedMatch.category}
+              {/* Category & Sample Scan pills */}
+              <div className="absolute top-3 left-3 flex items-center gap-1.5">
+                <div className="px-2 py-0.5 rounded-full bg-[#0A0C0B]/80 border border-[#222624] text-[10px] font-semibold text-[#9CA3AF]">
+                  {selectedMatch.category}
+                </div>
+                {isSampleScan && (
+                  <div className="px-2 py-0.5 rounded-full bg-[#22C55E]/15 border border-[#22C55E]/40 text-[10px] font-bold text-[#22C55E] backdrop-blur-sm">
+                    Sample Scan
+                  </div>
+                )}
               </div>
             </div>
 
@@ -1468,9 +1611,9 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
               <div className="flex items-center gap-2 text-xs flex-wrap">
                 <span className="text-[#22C55E] font-bold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-                  {primaryMuscle}
+                  {isSampleScan ? 'Quads, Glutes & Hamstrings' : primaryMuscle}
                 </span>
-                {selectedMatch.secondaryMuscles && selectedMatch.secondaryMuscles.length > 0 && (
+                {!isSampleScan && selectedMatch.secondaryMuscles && selectedMatch.secondaryMuscles.length > 0 && (
                   <span className="text-[#9CA3AF] text-[11px]">
                     • {selectedMatch.secondaryMuscles.slice(0, 3).join(', ')}
                   </span>
@@ -1511,13 +1654,14 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
               className="w-full py-3.5 rounded-2xl bg-[#22C55E] hover:bg-[#1ED760] active:scale-[0.98] text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer transition-all"
             >
               <CheckCircle size={18} strokeWidth={2.4} />
-              <span>Confirm Machine (+25 XP)</span>
+              <span>{isSampleScan ? 'View Machine Guide' : 'Confirm Machine (+25 XP)'}</span>
             </button>
 
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => {
+                  setIsSampleScan(false);
                   setAnalysisCompleted(false);
                   setVisionOutput(null);
                   setUploadedImage(null);
