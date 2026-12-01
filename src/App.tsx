@@ -31,6 +31,7 @@ const AppContent: React.FC = () => {
   const [scanInitialMode, setScanInitialMode] = useState<'photo' | 'ai_camera' | 'upload'>('ai_camera');
   const [autoStartCameraOnScan, setAutoStartCameraOnScan] = useState<boolean>(false);
   const [autoOpenUploadOnScan, setAutoOpenUploadOnScan] = useState<boolean>(false);
+  const [autoStartSampleOnScan, setAutoStartSampleOnScan] = useState<boolean>(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -57,20 +58,30 @@ const AppContent: React.FC = () => {
         setScanInitialMode('upload');
         setAutoStartCameraOnScan(false);
         setAutoOpenUploadOnScan(true);
+        setAutoStartSampleOnScan(false);
       } else if (scanModeOrMachineId === 'ai_camera') {
         // Explicitly triggered via "Snap Photo" from Dashboard / Hero
         setScanInitialMode('ai_camera');
         setAutoStartCameraOnScan(true);
         setAutoOpenUploadOnScan(false);
+        setAutoStartSampleOnScan(false);
+      } else if (scanModeOrMachineId === 'sample') {
+        // Explicitly triggered via "Or try with a sample machine" from Home
+        setScanInitialMode('ai_camera');
+        setAutoStartCameraOnScan(false);
+        setAutoOpenUploadOnScan(false);
+        setAutoStartSampleOnScan(true);
       } else {
         // Tapped from bottom nav / header / generic link — show ready screen with options
         setScanInitialMode('ai_camera');
         setAutoStartCameraOnScan(false);
         setAutoOpenUploadOnScan(false);
+        setAutoStartSampleOnScan(false);
       }
     } else {
       setAutoStartCameraOnScan(false);
       setAutoOpenUploadOnScan(false);
+      setAutoStartSampleOnScan(false);
     }
     setCurrentTab(targetTab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -142,6 +153,7 @@ const AppContent: React.FC = () => {
                   initialMode={scanInitialMode}
                   autoStartCamera={autoStartCameraOnScan}
                   autoOpenUpload={autoOpenUploadOnScan}
+                  autoStartSample={autoStartSampleOnScan}
                   onMachineSelected={handleSelectMachine}
                   onNavigate={handleNavigate}
                 />

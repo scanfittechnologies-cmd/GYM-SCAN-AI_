@@ -80,6 +80,7 @@ interface PhotoAIAnalyzerProps {
   onScanCredited?: () => void;
   autoStartCamera?: boolean;
   autoOpenUpload?: boolean;
+  autoStartSample?: boolean;
 }
 
 export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
@@ -92,6 +93,7 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
   onScanCredited,
   autoStartCamera = false,
   autoOpenUpload = false,
+  autoStartSample = false,
 }) => {
   const { machines, userProfile } = useGym();
   const cameraInputRef = useRef<HTMLInputElement | null>(null);
@@ -129,6 +131,7 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
   const [isTakingLonger, setIsTakingLonger] = useState(false);
   const [activeDebugRecord, setActiveDebugRecord] = useState<AnalysisDebugRecord | null>(null);
   const [isSampleScan, setIsSampleScan] = useState(false);
+  const [showPermissionPrompt, setShowPermissionPrompt] = useState(false);
   const sampleTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const stages = [
@@ -397,12 +400,32 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
     if (hasTriggeredInitialActionRef.current) return;
     if (autoStartCamera && !isLiveCameraOpen && !uploadedImage && !analyzing) {
       hasTriggeredInitialActionRef.current = true;
-      startLiveCamera();
+      if (navigator.permissions?.query) {
+        navigator.permissions
+          .query({ name: 'camera' as PermissionName })
+          .then((status) => {
+            if (status.state === 'granted') {
+              startLiveCamera();
+            } else if (status.state === 'denied') {
+              setCameraError('Camera permission is blocked. Please allow camera access in your browser settings, or upload a photo instead.');
+            } else {
+              setShowPermissionPrompt(true);
+            }
+          })
+          .catch(() => {
+            setShowPermissionPrompt(true);
+          });
+      } else {
+        setShowPermissionPrompt(true);
+      }
     } else if (autoOpenUpload && !uploadedImage && !analyzing) {
       hasTriggeredInitialActionRef.current = true;
       fileInputRef.current?.click();
+    } else if (autoStartSample && !isLiveCameraOpen && !uploadedImage && !analyzing) {
+      hasTriggeredInitialActionRef.current = true;
+      handleTrySampleScan();
     }
-  }, [autoStartCamera, autoOpenUpload, isLiveCameraOpen, uploadedImage, analyzing]);
+  }, [autoStartCamera, autoOpenUpload, autoStartSample, isLiveCameraOpen, uploadedImage, analyzing]);
 
   const startCooldown = (delayStrOrSeconds?: string | number | null) => {
     if (cooldownIntervalRef.current) clearInterval(cooldownIntervalRef.current);
@@ -931,7 +954,48 @@ export const PhotoAIAnalyzer: React.FC<PhotoAIAnalyzerProps> = ({
         </div>
       ) : !uploadedImage ? (
         <div className="flex flex-col gap-3 w-full">
-          {currentMode === 'upload' ? (
+          {showPermissionPrompt ? (
+            <div className="w-full bg-[#141716] border border-[#222624] rounded-3xl p-6 text-center flex flex-col items-center justify-center gap-4">
+              <div className="w-14 h-14 rounded-2xl bg-[#22C55E]/15 border border-[#22C55E]/35 flex items-center justify-center text-[#22C55E]">
+                <Camera size={26} strokeWidth={2.2} />
+              </div>
+
+              <div>
+                <h3 className="text-base font-bold text-white tracking-tight">
+                  Allow Camera Access
+                </h3>
+                <p className="text-xs text-[#9CA3AF] mt-1 max-w-[260px] leading-relaxed">
+                  ScanFit needs your camera to identify gym machines in real time. Photos are never saved.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-2 w-full max-w-[280px]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowPermissionPrompt(false);
+                    startLiveCamera();
+                  }}
+                  className="w-full py-3 rounded-2xl bg-[#22C55E] hover:bg-[#1ED760] active:scale-98 text-black font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all"
+                >
+                  <Camera size={18} strokeWidth={2.4} />
+                  <span>Allow Camera</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowPermissionPrompt(false);
+                    handleSelectMode('upload');
+                  }}
+                  className="w-full py-2.5 rounded-2xl bg-[#0A0C0B] border border-[#222624] text-[#9CA3AF] hover:text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Upload size={14} />
+                  <span>Upload Photo Instead</span>
+                </button>
+              </div>
+            </div>
+          ) : currentMode === 'upload' ? (
             <PhotoUploadTab
               onImageSelected={validateAndProcessFile}
               isScanning={analyzing}

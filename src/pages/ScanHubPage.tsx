@@ -12,6 +12,7 @@ interface ScanHubPageProps {
   initialMode?: 'qr' | 'photo' | 'ai_camera' | 'upload';
   autoStartCamera?: boolean;
   autoOpenUpload?: boolean;
+  autoStartSample?: boolean;
   onMachineSelected: (machine: Machine, source?: 'qr' | 'photo') => void;
   onNavigate: (tab: string) => void;
 }
@@ -20,6 +21,7 @@ export const ScanHubPage: React.FC<ScanHubPageProps> = ({
   initialMode = 'ai_camera',
   autoStartCamera = false,
   autoOpenUpload = false,
+  autoStartSample = false,
   onMachineSelected,
   onNavigate
 }) => {
@@ -133,6 +135,7 @@ export const ScanHubPage: React.FC<ScanHubPageProps> = ({
           activeMode={activeMode}
           autoStartCamera={autoStartCamera}
           autoOpenUpload={autoOpenUpload}
+          autoStartSample={autoStartSample}
           onModeChange={(m) => {
             if (m === 'upload' || m === 'ai_camera') {
               setActiveMode(m);

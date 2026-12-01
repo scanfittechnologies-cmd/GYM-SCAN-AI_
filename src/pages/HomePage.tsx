@@ -4,7 +4,8 @@ import { Machine } from '../types';
 import { 
   Camera, 
   Upload, 
-  ChevronRight
+  ChevronRight,
+  ScanLine
 } from 'lucide-react';
 import { getMachinePhotos } from '../data/machinePhotos';
 
@@ -27,40 +28,44 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectMachine 
   return (
     <div className="flex flex-col gap-4 w-full">
       
-      {/* 1. Main Hero Scan Card (Compact sleek card, min-h-[190px] / h-52) */}
-      <div className="relative w-full rounded-3xl overflow-hidden border border-[#222624] bg-[#141716] min-h-[190px] h-52 flex flex-col justify-end p-4 select-none">
-        {/* Background photo & dark athletic scrim */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80')`
-          }}
+      {/* 1. Compact Dark-Mode Action Card */}
+      <div className="relative w-full rounded-3xl overflow-hidden border border-zinc-800/90 bg-gradient-to-b from-[#15191C] to-[#101214] p-4 flex flex-col gap-4 select-none shadow-[0_10px_32px_rgba(0,0,0,0.5)]">
+        {/* Subtle emerald ambient glow accent */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-14 -right-12 w-40 h-40 rounded-full bg-[#22C55E]/12 blur-2xl"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C0B] via-[#0A0C0B]/90 to-[#0A0C0B]/60" />
 
-        {/* Content */}
-        <div className="relative z-10 flex flex-col gap-0.5 mb-3">
-          <h2 className="text-xl font-black text-white tracking-tight leading-tight drop-shadow-md">
-            Snap & Scan Machine
-          </h2>
-          <p className="text-[11px] text-[#CBD5E1] drop-shadow-sm font-medium">
-            Instant setup cues, seat adjustments & form tips
-          </p>
+        {/* Header with Emerald Scanner Icon Badge */}
+        <div className="relative z-10 flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-[#22C55E]/15 border border-[#22C55E]/35 flex items-center justify-center text-[#22C55E] shrink-0 shadow-[0_0_18px_rgba(34,197,94,0.16)]">
+            <ScanLine size={20} strokeWidth={2.2} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-lg font-extrabold text-white tracking-tight leading-tight">
+              Snap & Scan Machine
+            </h2>
+            <p className="text-xs text-[#9CA3AF] font-medium leading-snug mt-0.5">
+              Instant machine identification & target muscles
+            </p>
+          </div>
         </div>
 
-        {/* Thumb-friendly Scan Actions */}
-        <div className="relative z-10 grid grid-cols-2 gap-2">
+        {/* Balanced Action Buttons */}
+        <div className="relative z-10 grid grid-cols-2 gap-2.5">
           <button
+            type="button"
             onClick={() => onNavigate('scan', 'ai_camera')}
-            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#22C55E] hover:bg-[#1ED760] active:scale-98 transition-all text-black font-extrabold text-xs shadow-md cursor-pointer"
+            className="h-11 px-3 rounded-xl bg-[#22C55E] hover:bg-[#1ED760] active:scale-[0.98] transition-all text-black font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-[0_4px_16px_rgba(34,197,94,0.24)] cursor-pointer"
           >
             <Camera size={16} strokeWidth={2.5} />
             <span>Snap Photo</span>
           </button>
 
           <button
+            type="button"
             onClick={() => onNavigate('scan', 'upload')}
-            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#141716]/95 hover:bg-[#1C201E] active:scale-98 transition-all border border-[#222624] text-white font-semibold text-xs cursor-pointer"
+            className="h-11 px-3 rounded-xl bg-[#181B1E] hover:bg-[#202428] active:scale-[0.98] transition-all border border-zinc-800 hover:border-zinc-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Upload size={15} strokeWidth={2.2} />
             <span>Upload</span>
