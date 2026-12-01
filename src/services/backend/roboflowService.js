@@ -13,10 +13,11 @@ Polish these two minor visual details on my ScanFit mobile home screen (max-w-[4
  */
 const CLASS_MAPPING = {
   // ── Chest / Push ──────────────────────────────────────────────────────────
-  'bench_press':            { machineId: 'bench-press',          machineName: 'Bench Press',             category: 'Chest' },
-  'bench-press':            { machineId: 'bench-press',          machineName: 'Bench Press',             category: 'Chest' },
-  'benchpress':             { machineId: 'bench-press',          machineName: 'Bench Press',             category: 'Chest' },
-  'flat_bench_press':       { machineId: 'bench-press',          machineName: 'Bench Press',             category: 'Chest' },
+  'bench_press':            { machineId: 'barbell-bench-press',  machineName: 'Barbell Bench Press',     category: 'Chest' },
+  'bench-press':            { machineId: 'barbell-bench-press',  machineName: 'Barbell Bench Press',     category: 'Chest' },
+  'benchpress':             { machineId: 'barbell-bench-press',  machineName: 'Barbell Bench Press',     category: 'Chest' },
+  'flat_bench_press':       { machineId: 'barbell-bench-press',  machineName: 'Barbell Bench Press',     category: 'Chest' },
+  'barbell_bench_press':    { machineId: 'barbell-bench-press',  machineName: 'Barbell Bench Press',     category: 'Chest' },
   'chest_press':            { machineId: 'chest-press',          machineName: 'Chest Press Machine',     category: 'Chest' },
   'chest-press':            { machineId: 'chest-press',          machineName: 'Chest Press Machine',     category: 'Chest' },
   'chest_press_machine':    { machineId: 'chest-press',          machineName: 'Chest Press Machine',     category: 'Chest' },
@@ -31,8 +32,8 @@ const CLASS_MAPPING = {
   'incline_bench_press':    { machineId: 'incline-bench-press',  machineName: 'Incline Bench Press',     category: 'Chest' },
   'incline_press':          { machineId: 'incline-bench-press',  machineName: 'Incline Bench Press',     category: 'Chest' },
   'decline_bench_press':    { machineId: 'decline-bench-press',  machineName: 'Decline Bench Press',     category: 'Chest' },
-  'smith_machine':          { machineId: 'smith-machine',        machineName: 'Smith Machine',           category: 'Full Body' },
-  'smith-machine':          { machineId: 'smith-machine',        machineName: 'Smith Machine',           category: 'Full Body' },
+  'incline_smith_machine':  { machineId: 'incline-smith-machine', machineName: 'Incline Smith Machine',  category: 'Chest' },
+  'incline-smith-machine':  { machineId: 'incline-smith-machine', machineName: 'Incline Smith Machine',  category: 'Chest' },
 
   // ── Back / Pull ───────────────────────────────────────────────────────────
   'lat_pulldown':           { machineId: 'lat-pulldown',         machineName: 'Lat Pulldown',            category: 'Back' },
@@ -133,9 +134,7 @@ const CLASS_MAPPING = {
   'cable_tower':            { machineId: 'cable-machine',        machineName: 'Cable Machine',           category: 'Full Body' },
 
   // ── Full Body ─────────────────────────────────────────────────────────────
-  'power_rack':             { machineId: 'power-rack',           machineName: 'Power Rack',              category: 'Full Body' },
   'squat_rack':             { machineId: 'squat-rack',           machineName: 'Squat Rack',              category: 'Full Body' },
-  'power_cage':             { machineId: 'power-rack',           machineName: 'Power Rack',              category: 'Full Body' },
   'multi_gym':              { machineId: 'multi-gym',            machineName: 'Multi-Gym Station',       category: 'Full Body' },
   'multi_station':          { machineId: 'multi-gym',            machineName: 'Multi-Gym Station',       category: 'Full Body' },
 };

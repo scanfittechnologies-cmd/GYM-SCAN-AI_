@@ -1,6 +1,64 @@
 import { MachineExercise } from '../types';
 
 export const MACHINE_EXERCISES_MAP: Record<string, MachineExercise[]> = {
+  'incline-smith-machine': [
+    {
+      id: 'incline-smith-press-standard',
+      name: 'Incline Smith Machine Press',
+      mainMuscle: 'Upper Chest, Front Delts & Triceps',
+      secondaryMuscles: ['Anterior Deltoids', 'Triceps Brachii'],
+      description: 'Guided vertical-track incline barbell press targeting the clavicular upper chest with built-in safety hooks.',
+      difficulty: 'Beginner',
+      setupGuidance: [
+        'Set bench to a 30–45° incline centered under the Smith barbell.',
+        'Lock both bottom safety stops just below your lowest chest press position.',
+        'Grip slightly wider than shoulder width and rotate wrists to unhook.'
+      ],
+      movementSteps: [
+        'Lower the bar slowly over 3 seconds to your upper chest / collarbone.',
+        'Press upward forcefully along the vertical guide rails without locking elbows.',
+        'Twist wrists forward to engage frame safety hooks at the end of your set.'
+      ],
+      breathingCues: 'Inhale on the controlled 3-second descent; exhale as you press upward.',
+      commonMistakes: [
+        {
+          mistake: 'Setting the bench angle above 45 degrees',
+          fix: 'Keep the bench at 30–45° so upper pectorals take the primary load instead of front delts.',
+          correction: 'Keep the bench at 30–45° so upper pectorals take the primary load instead of front delts.'
+        }
+      ],
+      safetyReminder: 'Always confirm both safety hooks are locked on the frame pegs before releasing the bar.'
+    }
+  ],
+  'barbell-bench-press': [
+    {
+      id: 'barbell-bench-press-standard',
+      name: 'Standard Barbell Bench Press',
+      mainMuscle: 'Mid Chest, Front Delts & Triceps',
+      secondaryMuscles: ['Anterior Deltoids', 'Triceps Brachii', 'Core Stabilizers'],
+      description: 'Foundational free-weight compound press building mid-chest mass, lockout power, and upper-body strength.',
+      difficulty: 'Intermediate',
+      setupGuidance: [
+        'Set rack J-hooks so you can unrack with a slight bend in your elbows.',
+        'Secure plates with collars on both ends of the Olympic barbell.',
+        'Plant feet flat, retract shoulder blades into the bench, and align eyes under the bar.'
+      ],
+      movementSteps: [
+        'Unrack cleanly and position the bar over your mid-chest.',
+        'Lower under control to your mid-sternum with elbows tucked ~45° from your torso.',
+        'Drive feet into the floor and press the bar back up over your shoulders.'
+      ],
+      breathingCues: 'Inhale as you lower the barbell to mid-chest; exhale powerfully as you press up.',
+      commonMistakes: [
+        {
+          mistake: 'Flaring elbows out to 90 degrees or bouncing off the chest',
+          fix: 'Keep elbows tucked ~45° and touch the chest lightly under control before pressing.',
+          correction: 'Keep elbows tucked ~45° and touch the chest lightly under control before pressing.'
+        }
+      ],
+      safetyReminder: 'Use collars on both sides and train with a spotter or safety arms on heavy sets.'
+    }
+  ],
   'seated-chest-press': [
     {
       id: 'chest-press-standard',

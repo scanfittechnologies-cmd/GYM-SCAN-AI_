@@ -65,8 +65,14 @@ export const MACHINE_PHOTO_MAP: Record<string, MachinePhotoEntry> = {
     front: '/machines/cable-crossover.jpg',
     verified: true,
   },
-  'smith-machine-chest': {
-    front: u('photo-1583454110551-21f2fa2afe61'),
+  'incline-smith-machine': {
+    front: '/machines/incline-smith-machine.jpg',
+    side: '/machines/incline-smith-machine.jpg',
+    verified: true,
+  },
+  'barbell-bench-press': {
+    front: '/machines/barbell-bench-press.jpg',
+    side: '/machines/barbell-bench-press.jpg',
     verified: true,
   },
   /* ─────────────────────── LEGS ─────────────────────── */
@@ -166,10 +172,6 @@ export const MACHINE_PHOTO_MAP: Record<string, MachinePhotoEntry> = {
   },
 
   /* ─────────────────────── OTHER / FREE WEIGHTS ─────────────────────── */
-  'power-rack': {
-    front: u('photo-1583454110551-21f2fa2afe61'),
-    verified: true,
-  },
   'squat-rack': {
     front: u('photo-1583454110551-21f2fa2afe61'),
     verified: true,
@@ -201,10 +203,6 @@ export const MACHINE_PHOTO_MAP: Record<string, MachinePhotoEntry> = {
   'kettlebell-station': {
     front: u('photo-1526506118085-60ce8714f8c5'),
     verified: false,
-  },
-  'smith-machine-functional': {
-    front: u('photo-1583454110551-21f2fa2afe61'),
-    verified: true,
   },
 
   /* ─────────────────────── CORE ─────────────────────── */

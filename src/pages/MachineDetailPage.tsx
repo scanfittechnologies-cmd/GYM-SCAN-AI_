@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Machine, MachineExercise } from '../types';
+import { Machine } from '../types';
 import { useGym } from '../context/GymContext';
 import { 
   ArrowLeft, 
@@ -8,7 +8,6 @@ import {
   Info, 
   QrCode, 
   Flag, 
-  ChevronRight, 
   BookOpen, 
   Camera, 
   RotateCcw, 
@@ -17,10 +16,7 @@ import {
   XCircle 
 } from 'lucide-react';
 import { MachineImageGallery } from '../components/machines/MachineImageGallery';
-import { ExerciseDetailModal } from '../components/machines/ExerciseDetailModal';
 import { ReportModal } from '../components/machines/ReportModal';
-import { MachineSvgIllustration } from '../components/machines/MachineSvgIllustrations';
-import { getExercisesForMachine } from '../data/machineExercises';
 import { useSoftGate } from '../hooks/useSoftGate';
 
 interface MachineDetailPageProps {
@@ -59,15 +55,13 @@ export const MachineDetailPage: React.FC<MachineDetailPageProps> = ({
   onSelectMachine
 }) => {
   const { 
-    machines,
     isFavorite, 
     toggleFavorite 
   } = useGym();
 
   const { requireAuth } = useSoftGate();
-  const [activeTab, setActiveTab] = useState<'overview' | 'adjustments' | 'exercises' | 'mistakes'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'adjustments' | 'mistakes'>('overview');
   const [showReportModal, setShowReportModal] = useState(false);
-  const [selectedExercise, setSelectedExercise] = useState<MachineExercise | null>(null);
 
   // Scroll to top and reset tab whenever machine changes
   useEffect(() => {
@@ -108,16 +102,6 @@ export const MachineDetailPage: React.FC<MachineDetailPageProps> = ({
     machine.setupInstructions && 
     machine.setupInstructions.length > 0
   );
-
-  // Resolve exercises for this machine
-  const exercises = machine.exercises && machine.exercises.length > 0
-    ? machine.exercises
-    : getExercisesForMachine(machine.id, machine.name, machine.category);
-
-  // Find related machines in the same category or target area
-  const relatedMachines = machines
-    .filter(m => m.id !== machine.id && (m.category === machine.category || m.difficulty === machine.difficulty))
-    .slice(0, 3);
 
   // Source badge text helper
   const getSourceBadge = () => {
@@ -255,15 +239,14 @@ export const MachineDetailPage: React.FC<MachineDetailPageProps> = ({
         </div>
       </div>
 
-      {/* ── 3. Sub-Navigation Tabs (Concise Labels: Steps, Adjustments, Exercises, Mistakes) ── */}
+      {/* ── 3. Sub-Navigation Tabs (Concise Labels: Steps, Adjustments, Mistakes) ── */}
       <div className="flex flex-col gap-3">
         <div 
-          className="w-full grid grid-cols-4 gap-1.5 bg-[#101211] p-1 rounded-2xl border border-[#222624]"
+          className="w-full grid grid-cols-3 gap-1.5 bg-[#101211] p-1 rounded-2xl border border-[#222624]"
         >
           {[
             { id: 'overview', label: 'Steps' },
             { id: 'adjustments', label: 'Adjustments' },
-            { id: 'exercises', label: 'Exercises' },
             { id: 'mistakes', label: 'Mistakes' },
           ].map((tab) => {
             const isActive = activeTab === tab.id;
@@ -453,90 +436,7 @@ export const MachineDetailPage: React.FC<MachineDetailPageProps> = ({
             </div>
           )}
 
-          {/* TAB 3: EXERCISES (Exercises You Can Perform + Related Equipment in Facility) */}
-          {activeTab === 'exercises' && (
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-base font-semibold text-white tracking-tight">
-                  Exercises You Can Perform
-                </h3>
-                <span className="text-xs text-[#9CA3AF] font-medium">
-                  {exercises.length} variations
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-2.5">
-                {exercises.map((ex) => (
-                  <div
-                    key={ex.id}
-                    className="bg-[#141716] border border-[#222624] hover:border-[#22C55E]/30 rounded-2xl p-4 flex flex-col gap-2 transition-all"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold text-[#22C55E] bg-[#22C55E]/10 border border-[#22C55E]/20 px-2.5 py-0.5 rounded-md">
-                        {ex.difficulty}
-                      </span>
-                      <span className="text-xs font-semibold text-[#9CA3AF]">
-                        {ex.mainMuscle}
-                      </span>
-                    </div>
-
-                    <h4 className="text-base font-bold text-white leading-snug">
-                      {ex.name}
-                    </h4>
-
-                    <p className="text-[15px] text-gray-300 leading-relaxed">
-                      {ex.description}
-                    </p>
-
-                    <div className="pt-2 border-t border-[#1E2220]">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedExercise(ex)}
-                        className="w-full py-2.5 px-3 rounded-xl bg-[#101211] border border-[#222624] hover:border-[#22C55E]/40 text-xs font-semibold text-white flex items-center justify-between cursor-pointer transition-colors"
-                      >
-                        <span>View Exercise Details</span>
-                        <ChevronRight size={14} className="text-[#22C55E]" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Related Equipment in Gym Facility placed ONLY on Exercises tab */}
-              {relatedMachines.length > 0 && (
-                <div className="bg-[#141716] border border-[#222624] rounded-2xl p-4 flex flex-col gap-3 mt-2">
-                  <h3 className="text-base font-semibold text-white tracking-tight">
-                    Related Equipment in Facility
-                  </h3>
-                  <div className="flex flex-col gap-2">
-                    {relatedMachines.map((rel) => (
-                      <button
-                        key={rel.id}
-                        type="button"
-                        onClick={() => onSelectMachine ? onSelectMachine(rel, source) : undefined}
-                        className="w-full bg-[#101211] border border-[#1E2220] hover:border-[#22C55E]/40 p-2.5 rounded-xl flex items-center gap-3 text-left transition-all cursor-pointer active:scale-[0.99]"
-                      >
-                        <div className="w-10 h-10 bg-[#0A0C0B] border border-[#222624] rounded-lg p-1 shrink-0 flex items-center justify-center">
-                          <MachineSvgIllustration type={rel.imageSvg} />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="text-sm font-bold text-white truncate">
-                            {rel.name}
-                          </div>
-                          <div className="text-xs text-[#22C55E] font-medium truncate">
-                            {rel.category} • {rel.difficulty}
-                          </div>
-                        </div>
-                        <ChevronRight size={14} className="text-[#9CA3AF] shrink-0" />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* TAB 4: MISTAKES (ONLY Common Mistakes & Fixes) */}
+          {/* TAB 3: MISTAKES (ONLY Common Mistakes & Fixes) */}
           {activeTab === 'mistakes' && (() => {
             const mistakesList = machine.commonMistakes && machine.commonMistakes.length > 0
               ? machine.commonMistakes
@@ -601,15 +501,7 @@ export const MachineDetailPage: React.FC<MachineDetailPageProps> = ({
         </div>
       </div>
 
-      {/* Interactive Exercise & Report Modals */}
-      {selectedExercise && (
-        <ExerciseDetailModal
-          exercise={selectedExercise}
-          machine={machine}
-          onClose={() => setSelectedExercise(null)}
-        />
-      )}
-
+      {/* Report Modal */}
       {showReportModal && (
         <ReportModal
           machine={machine}

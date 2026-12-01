@@ -554,77 +554,73 @@ export const MACHINES_DATABASE: Machine[] = [
     }
   },
   {
-    "id": "smith-machine-chest",
-    "name": "Smith Machine",
+    "id": "incline-smith-machine",
+    "name": "Incline Smith Machine",
     "alternativeNames": [
-      "Guided Barbell Rack",
-      "Smith Press Machine",
-      "Counterbalanced Smith System"
+      "Smith Machine Incline Press",
+      "Guided Incline Barbell Press",
+      "Incline Smith Chest Press"
     ],
     "category": "Chest",
-    "tagline": "Fixed vertical track barbell system for controlled flat, incline, and decline benching",
+    "tagline": "Fixed vertical track barbell system angled on an incline bench for upper pectoral focus",
     "difficulty": "Beginner",
     "primaryMuscles": [
-      "Pectoralis Major",
-      "Anterior Deltoids"
+      "Upper Chest"
     ],
     "secondaryMuscles": [
-      "Triceps Brachii",
-      "Core"
+      "Front Delts",
+      "Triceps"
     ],
     "equipmentType": "Plate-Loaded",
     "qrCodeId": "GYM-CHEST-06",
     "matchKeywords": [
-      "smith machine",
-      "guided barbell",
-      "smith bench",
-      "smith press",
-      "guided rack"
+      "incline smith machine",
+      "smith incline press",
+      "guided incline press",
+      "smith machine chest",
+      "incline barbell smith"
     ],
     "imageSvg": "smith-machine",
-    "description": "A barbell fixed within twin vertical steel guide rails with built-in safety catches and rotating hook locks, allowing solo lifting without spotters.",
+    "description": "An incline bench positioned inside twin vertical steel guide rails with built-in safety catches and rotating hook locks for targeted upper-chest pressing.",
     "brand": "Hammer Strength Smith",
     "visualCharacteristics": [
-      "Two vertical steel guide rails",
-      "Fixed Olympic barbell on bearings",
-      "Rotatable bar with lockout hooks",
+      "Two vertical chrome steel guide rails with hook notches",
+      "Fixed Olympic barbell on linear bearings",
+      "Adjustable incline bench positioned underneath the bar",
       "Adjustable bottom safety stop pins"
     ],
+    "frontReferenceImage": "/machines/incline-smith-machine.jpg",
+    "sideReferenceImage": "/machines/incline-smith-machine.jpg",
     "verificationStatus": "Verified",
     "setupInstructions": [
-      "Position an adjustable workout bench centered directly beneath the barbell path.",
-      "Adjust bottom safety stop catches to 2 inches below your lowest comfortable chest press depth.",
-      "Rotate the barbell with your wrists to unhook from safety pegs."
+      "Set an adjustable bench to a 30–45° incline centered under the vertical Smith guide rails.",
+      "Adjust bottom safety stop catches just below your lowest comfortable upper-chest depth.",
+      "Grip slightly wider than shoulder-width and rotate wrists back to unhook the barbell."
     ],
     "movementGuidance": [
-      "Lower bar slowly until it lightly touches your mid-chest.",
-      "Press upward forcefully along the vertical rail guide and rotate wrists to re-rack hooks when finished."
+      "Lower the bar slowly along the vertical track until it approaches your upper chest / collarbone.",
+      "Press upward forcefully while keeping shoulder blades retracted, then twist wrists forward to re-rack."
     ],
     "commonMistakes": [
       {
-        "mistake": "Lifting without setting the bottom safety stop collars",
-        "fix": "Always set both safety stops before loading plates so the bar stops above your chest in case of fatigue.",
-        "correction": "Always set both safety stops before loading plates so the bar stops above your chest in case of fatigue."
+        "mistake": "Setting the incline angle too steep (>45°)",
+        "fix": "Keep the bench at 30–45° so tension stays focused on the upper chest rather than shifting predominantly to the front delts.",
+        "correction": "Keep the bench at 30–45° so tension stays focused on the upper chest rather than shifting predominantly to the front delts."
       },
       {
-        "mistake": "Failing to fully rotate wrists when re-racking",
-        "fix": "Twist wrists fully forward and verify both hooks have engaged the frame pins before releasing grip.",
-        "correction": "Twist wrists fully forward and verify both hooks have engaged the frame pins before releasing grip."
-      },
-      {
-        "mistake": "Bouncing the barbell off the sternum",
-        "fix": "Bring the bar down to a gentle touch without momentum and press smoothly with chest tension.",
-        "correction": "Bring the bar down to a gentle touch without momentum and press smoothly with chest tension."
+        "mistake": "Lifting without setting bottom safety stops",
+        "fix": "Always set both safety catches before loading plates so the bar stops safely above your chest.",
+        "correction": "Always set both safety catches before loading plates so the bar stops safely above your chest."
       }
     ],
     "safetyReminders": [
-      "Never lift without setting the adjustable bottom safety stops first."
+      "Verify both left and right safety hooks engage frame pins before releasing your grip."
     ],
     "tutorialSteps": [
       {
         "stepNumber": 1,
-        "title": "Safety Stop Pin Setup",
-        "description": "Set both left and right safety stops above chest collapse height before adding weight plates."
+        "title": "Incline Bench & Safety Pin Setup",
+        "description": "Set bench to 30–45° centered under the bar and lock both safety stops above chest collapse height."
       }
     ],
     "videoDurationSec": 45,
@@ -632,32 +628,135 @@ export const MACHINES_DATABASE: Machine[] = [
       {
         "stage": "Setup",
         "icon": "🪑",
-        "title": "Align Bench Centered Under Bar",
-        "description": "Position an adjustable bench centered directly beneath the fixed vertical guide rails with the barbell hovering over your mid-chest."
+        "title": "Set Incline Bench Under Bar",
+        "description": "Adjust the bench backrest to 30–45° centered under the fixed vertical guide rails so the bar aligns over your upper chest."
       },
       {
         "stage": "Adjust",
         "icon": "🎯",
         "title": "Set Safety Stop Pegs",
-        "description": "Adjust both left and right safety stop collars 1–2 inches below your lowest chest press depth so you can never be trapped."
+        "description": "Position left and right safety stop collars 1–2 inches below your lowest upper-chest press depth."
       },
       {
         "stage": "Position",
         "icon": "🧘",
         "title": "Grip & Unhook Barbell",
-        "description": "Lie flat, plant feet wide, and grip bar shoulder-width. Rotate wrists back to unhook the barbell hooks from the safety ladder."
+        "description": "Plant feet flat, retract shoulder blades into the pad, grip bar outside shoulder width, and rotate wrists to unhook."
       },
       {
         "stage": "Execute",
         "icon": "💥",
-        "title": "Vertical Guided Press & Safety Lockout",
-        "description": "Lower bar to touch mid-sternum, press upward forcefully along the vertical guide rails, keep wrists stacked over elbows, and rotate wrists forward to re-rack hooks."
+        "title": "Controlled Incline Press & Re-Hook",
+        "description": "Lower bar smoothly to upper chest over 3 seconds, press upward along the vertical track, and rotate wrists forward to lock hooks."
       }
     ],
     "movementCues": {
-      "exhale": "On pressing the bar upward along the rail guide",
-      "inhale": "On controlled 3-second descent to mid-chest",
+      "exhale": "On pressing the bar upward along the vertical track",
+      "inhale": "On controlled 3-second descent toward upper chest",
       "tempo": "1s Explosive Press | 1s Lockout | 3s Controlled Negative"
+    }
+  },
+  {
+    "id": "barbell-bench-press",
+    "name": "Barbell Bench Press",
+    "alternativeNames": [
+      "Olympic Barbell Bench Press",
+      "Free Weight Bench Press",
+      "Rack Bench Press"
+    ],
+    "category": "Chest",
+    "tagline": "Classic compound free-weight barbell press for mid-chest mass, strength, and pressing power",
+    "difficulty": "Intermediate",
+    "primaryMuscles": [
+      "Mid Chest"
+    ],
+    "secondaryMuscles": [
+      "Front Delts",
+      "Triceps"
+    ],
+    "equipmentType": "Free Motion / Other",
+    "qrCodeId": "GYM-CHEST-07",
+    "matchKeywords": [
+      "barbell bench press",
+      "bench press",
+      "olympic bench",
+      "free weight bench",
+      "barbell chest press"
+    ],
+    "imageSvg": "chest-press",
+    "description": "A free-weight Olympic barbell supported on rack uprights over a bench, recruiting mid-pectorals, anterior deltoids, triceps, and core stabilizers.",
+    "brand": "Rogue Olympic Bench Station",
+    "visualCharacteristics": [
+      "Perforated black steel rack uprights with J-hooks",
+      "Free Olympic barbell loaded with weight plates",
+      "Centered workout bench positioned between uprights",
+      "Plate collars and adjustable hook height slots"
+    ],
+    "frontReferenceImage": "/machines/barbell-bench-press.jpg",
+    "sideReferenceImage": "/machines/barbell-bench-press.jpg",
+    "verificationStatus": "Verified",
+    "setupInstructions": [
+      "Set J-hooks at arm-reach height so you can unrack without protracting your shoulders.",
+      "Clamp spring collars or lock jaws onto both sides of the barbell before lifting.",
+      "Lie back with eyes directly under the barbell, feet planted firmly on the floor."
+    ],
+    "movementGuidance": [
+      "Unrack with straight arms, lower the bar under control to your mid-chest with elbows tucked ~45°.",
+      "Drive feet into the floor and press the bar upward in a slight arc back over your shoulders."
+    ],
+    "commonMistakes": [
+      {
+        "mistake": "Flaring elbows out to 90 degrees",
+        "fix": "Tuck elbows ~45° from your torso to keep shoulder joints stacked and safe.",
+        "correction": "Tuck elbows ~45° from your torso to keep shoulder joints stacked and safe."
+      },
+      {
+        "mistake": "Bouncing the barbell off the chest",
+        "fix": "Touch the chest lightly with full muscular control before pressing upward.",
+        "correction": "Touch the chest lightly with full muscular control before pressing upward."
+      }
+    ],
+    "safetyReminders": [
+      "Always use weight collars and ask for a spotter or set safety arms on heavy sets."
+    ],
+    "tutorialSteps": [
+      {
+        "stepNumber": 1,
+        "title": "J-Hook Height & Collar Check",
+        "description": "Verify J-hooks are even, plates are secured with collars, and eyes align under the bar."
+      }
+    ],
+    "videoDurationSec": 45,
+    "steps": [
+      {
+        "stage": "Setup",
+        "icon": "📐",
+        "title": "Align Bench & J-Hooks",
+        "description": "Center the bench between the uprights and set J-hooks so you can unrack comfortably with a slight elbow bend."
+      },
+      {
+        "stage": "Adjust",
+        "icon": "🎯",
+        "title": "Load Plates & Secure Collars",
+        "description": "Load equal plates on both sides of the Olympic barbell and clamp collars securely."
+      },
+      {
+        "stage": "Position",
+        "icon": "🧘",
+        "title": "Arch, Brace & Grip",
+        "description": "Plant feet flat, retract shoulder blades into the pad, grip slightly wider than shoulders, and unrack bar over chest."
+      },
+      {
+        "stage": "Execute",
+        "icon": "💥",
+        "title": "Lower to Mid-Chest & Press",
+        "description": "Lower bar smoothly to mid-sternum with elbows at 45°, pause briefly, drive through palms to lockout, and re-rack onto J-hooks."
+      }
+    ],
+    "movementCues": {
+      "exhale": "While pressing the barbell upward off mid-chest",
+      "inhale": "On controlled 3-second descent to chest",
+      "tempo": "1s Explosive Press | 1s Top Control | 3s Controlled Negative"
     }
   },
   {
@@ -3334,188 +3433,6 @@ export const MACHINES_DATABASE: Machine[] = [
     }
   },
   {
-    "id": "power-rack",
-    "name": "Power Rack",
-    "alternativeNames": [
-      "Full Power Cage",
-      "Squat Cage",
-      "Safety Power Rack"
-    ],
-    "category": "Other",
-    "tagline": "Enclosed four-pillar steel safety cage for heavy barbell squats, presses, and pulls",
-    "difficulty": "Intermediate",
-    "primaryMuscles": [
-      "Full Body Compound (Quads, Glutes, Chest, Back)"
-    ],
-    "secondaryMuscles": [
-      "Core Stabilizers"
-    ],
-    "equipmentType": "Free Motion / Other",
-    "qrCodeId": "GYM-FUNC-01",
-    "matchKeywords": [
-      "power rack",
-      "power cage",
-      "squat cage",
-      "safety rack",
-      "barbell cage"
-    ],
-    "imageSvg": "smith-machine",
-    "description": "A heavy-duty 4-post steel cage featuring adjustable J-cups, full-length safety spotter bars, and multi-grip pull-up bars.",
-    "brand": "Rogue Monster Lite R-4",
-    "visualCharacteristics": [
-      "Four vertical steel box uprights with hole numbering",
-      "Heavy horizontal safety pipe/pin bars",
-      "Upper multi-grip chin-up crossbar"
-    ],
-    "verificationStatus": "Verified",
-    "setupInstructions": [
-      "Set J-cups to upper chest height for squats, or mid-chest for bench press.",
-      "Insert horizontal safety spotter bars 2 inches below the bottom of your deepest rep."
-    ],
-    "movementGuidance": [
-      "Step under barbell, un-rack with balanced posture, take 2 steps back, perform exercise, then step forward to re-rack."
-    ],
-    "commonMistakes": [
-      {
-        "mistake": "Lifting heavy without setting safety bars",
-        "fix": "Always position safety bars to catch the bar in case of fatigue.",
-        "correction": "Always position safety bars to catch the bar in case of fatigue."
-      }
-    ],
-    "safetyReminders": [
-      "Ensure barbell spring collars or lock jaws are clamped onto both sides."
-    ],
-    "tutorialSteps": [
-      {
-        "stepNumber": 1,
-        "title": "Safety Pin Height Test",
-        "description": "Perform an unweighted squat to ensure safety bars catch the barbell below bottom depth."
-      }
-    ],
-    "videoDurationSec": 45,
-    "featured": true,
-    "steps": [
-      {
-        "stage": "Setup",
-        "icon": "📐",
-        "title": "Machine Setup & Alignment",
-        "description": "Set J-cups to upper chest height for squats, or mid-chest for bench press."
-      },
-      {
-        "stage": "Adjust",
-        "icon": "🎯",
-        "title": "Select Resistance & Pins",
-        "description": "Insert horizontal safety spotter bars 2 inches below the bottom of your deepest rep."
-      },
-      {
-        "stage": "Position",
-        "icon": "🧘",
-        "title": "Body Position & Core Brace",
-        "description": "Sit or stand with torso braced, feet planted flat on floor, and grip handles securely."
-      },
-      {
-        "stage": "Execute",
-        "icon": "💥",
-        "title": "Execute Full Stroke Inside Cage",
-        "description": "Step under bar with balanced grip, unrack, perform movement with full range of motion within safety bar boundary, and re-rack bar firmly onto J-hooks."
-      }
-    ],
-    "movementCues": {
-      "exhale": "On the concentric exertion phase (pushing or pulling)",
-      "inhale": "On the 3-second controlled eccentric return phase",
-      "tempo": "1s Explode | 1s Peak Squeeze | 3s Controlled Return"
-    }
-  },
-  {
-    "id": "smith-machine-functional",
-    "name": "Smith Machine",
-    "alternativeNames": [
-      "Guided Multi-Purpose Smith Station",
-      "Commercial Smith System"
-    ],
-    "category": "Other",
-    "tagline": "Fixed vertical track barbell for multi-exercise inverted rows, calf raises, and shrugs",
-    "difficulty": "Beginner",
-    "primaryMuscles": [
-      "Full Body Multi-Compound"
-    ],
-    "secondaryMuscles": [
-      "Core"
-    ],
-    "equipmentType": "Plate-Loaded",
-    "qrCodeId": "GYM-FUNC-12",
-    "matchKeywords": [
-      "smith machine",
-      "guided barbell",
-      "smith station",
-      "functional smith"
-    ],
-    "imageSvg": "smith-machine",
-    "description": "The versatile guided barbell system configured for standing shrugs, calf raises, inverted bodyweight rows, and hip thrusts.",
-    "brand": "Hammer Strength Smith Machine",
-    "visualCharacteristics": [
-      "Dual vertical steel guide poles with linear ball bearings",
-      "Barbell with rotating safety hooks and bottom stops"
-    ],
-    "verificationStatus": "Verified",
-    "setupInstructions": [
-      "Set barbell height to waist or chest level depending on the target exercise.",
-      "Adjust bottom safety stops."
-    ],
-    "movementGuidance": [
-      "Rotate wrists to unhook and perform exercise with guided linear path."
-    ],
-    "commonMistakes": [
-      {
-        "mistake": "Neglecting safety catches",
-        "fix": "Always engage safety pins below exercise stroke.",
-        "correction": "Always engage safety pins below exercise stroke."
-      }
-    ],
-    "safetyReminders": [
-      "Re-hook barbell securely before stepping away."
-    ],
-    "tutorialSteps": [
-      {
-        "stepNumber": 1,
-        "title": "Wrist Hook Lock",
-        "description": "Rotate barbell hooks into catches until fully engaged."
-      }
-    ],
-    "videoDurationSec": 35,
-    "steps": [
-      {
-        "stage": "Setup",
-        "icon": "📐",
-        "title": "Machine Setup & Alignment",
-        "description": "Set barbell height to waist or chest level depending on the target exercise."
-      },
-      {
-        "stage": "Adjust",
-        "icon": "🎯",
-        "title": "Select Resistance & Pins",
-        "description": "Adjust bottom safety stops."
-      },
-      {
-        "stage": "Position",
-        "icon": "🧘",
-        "title": "Body Position & Core Brace",
-        "description": "Sit or stand with torso braced, feet planted flat on floor, and grip handles securely."
-      },
-      {
-        "stage": "Execute",
-        "icon": "💥",
-        "title": "Guided Vertical Track & Wrist Re-hook",
-        "description": "Unrack barbell by rotating wrists, execute vertical guided path with controlled 3s tempo, and twist wrists forward to lock safety catches."
-      }
-    ],
-    "movementCues": {
-      "exhale": "On the concentric exertion phase (pushing or pulling)",
-      "inhale": "On the 3-second controlled eccentric return phase",
-      "tempo": "1s Explode | 1s Peak Squeeze | 3s Controlled Return"
-    }
-  },
-  {
     "id": "rotary-torso-machine",
     "name": "Rotary Torso Machine",
     "alternativeNames": [
@@ -3911,15 +3828,14 @@ export const MACHINES_DATABASE: Machine[] = [
 export const machinesData = MACHINES_DATABASE;
 
 export const MACHINE_CATEGORIES: Array<{ id: Machine['category']; name: string; count: number; icon: string }> = [
-  { id: 'Chest', name: 'Chest', count: 7, icon: 'shield' },
-  { id: 'Back', name: 'Back', count: 8, icon: 'feather' },
-  { id: 'Shoulders', name: 'Shoulders', count: 4, icon: 'zap' },
-  { id: 'Arms', name: 'Arms', count: 5, icon: 'biceps' },
-  { id: 'Legs', name: 'Legs', count: 11, icon: 'activity' },
-  { id: 'Cardio', name: 'Cardio', count: 6, icon: 'activity' },
-  { id: 'Core', name: 'Core', count: 4, icon: 'zap' },
-  { id: 'Cable Equipment', name: 'Cable Equipment', count: 2, icon: 'anchor' },
-  { id: 'Other', name: 'Other', count: 9, icon: 'grid' },
+  { id: 'Chest', name: 'Chest', count: MACHINES_DATABASE.filter(m => m.category === 'Chest').length, icon: 'shield' },
+  { id: 'Back', name: 'Back', count: MACHINES_DATABASE.filter(m => m.category === 'Back').length, icon: 'feather' },
+  { id: 'Shoulders', name: 'Shoulders', count: MACHINES_DATABASE.filter(m => m.category === 'Shoulders').length, icon: 'zap' },
+  { id: 'Arms', name: 'Arms', count: MACHINES_DATABASE.filter(m => m.category === 'Arms').length, icon: 'biceps' },
+  { id: 'Legs', name: 'Legs', count: MACHINES_DATABASE.filter(m => m.category === 'Legs').length, icon: 'activity' },
+  { id: 'Cardio', name: 'Cardio', count: MACHINES_DATABASE.filter(m => m.category === 'Cardio').length, icon: 'activity' },
+  { id: 'Core', name: 'Core', count: MACHINES_DATABASE.filter(m => m.category === 'Core').length, icon: 'zap' },
+  { id: 'Cable Equipment', name: 'Cable Equipment', count: MACHINES_DATABASE.filter(m => m.category === 'Cable Equipment').length, icon: 'anchor' },
 ];
 
 export const INITIAL_ACHIEVEMENTS = [
