@@ -3,22 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300F59B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 18h8'/><path d='M3 22h18'/><path d='M14 22a7 7 0 1 0 0-14h-1'/><path d='M9 14h2'/><path d='M9 12a2 2 0 0 1-2-2V6h10v4a2 2 0 0 1-2 2'/><path d='M12 2v4'/></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0d0f12" />
-    <meta name="description" content="ScanFit - Identify gym machines, learn correct setup and movement, explore beginner workouts, and level up your fitness knowledge." />
+    <meta name="description" content="ScanFit is an AI-powered gym machine scanner and 37-machine equipment library. Snap a photo or upload an image to identify machines, target muscles, and setup guidance." />
+    <link rel="canonical" href="https://gym-scan-ai.vercel.app/" />
     <title>ScanFit | Smart Gym Equipment Guide</title>
 
     <!-- Open Graph / Social Link Preview -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ScanFit" />
     <meta property="og:url" content="https://gym-scan-ai.vercel.app/" />
     <meta property="og:title" content="ScanFit | Smart Gym Equipment Guide" />
-    <meta property="og:description" content="Identify gym machines instantly, learn correct seat setup, pin positions, and form tips with AI scanning." />
+    <meta property="og:description" content="Identify 37+ gym machines instantly with AI camera scanning, target muscle breakdowns, and clear setup guidance." />
     <meta property="og:image" content="https://gym-scan-ai.vercel.app/og-image.jpg" />
 
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ScanFit | Smart Gym Equipment Guide" />
-    <meta name="twitter:description" content="Identify gym machines instantly, learn correct seat setup, pin positions, and form tips with AI scanning." />
+    <meta name="twitter:description" content="Identify 37+ gym machines instantly with AI camera scanning, target muscle breakdowns, and clear setup guidance." />
     <meta name="twitter:image" content="https://gym-scan-ai.vercel.app/og-image.jpg" />
     
     <!-- Google Fonts: Outfit & Inter for high-tech fitness feel -->
@@ -27,7 +29,28 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   </head>
   <body class="bg-dark text-slate-100 antialiased selection:bg-emerald-500 selection:text-black">
-    <div id="root"></div>
+    <div id="root">
+      <main style="max-width:430px;margin:0 auto;padding:24px 16px;background:#0a0c0b;color:#f1f5f9;font-family:Inter,system-ui,sans-serif;min-height:100vh;">
+        <header>
+          <p style="color:#22c55e;font-weight:700;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 8px;">ScanFit</p>
+          <h1 style="font-size:24px;font-weight:800;margin:0 0 10px;color:#ffffff;">Know Your Machine. Train With Confidence.</h1>
+          <p style="font-size:14px;line-height:1.55;color:#9ca3af;margin:0 0 20px;">
+            ScanFit is an AI-powered gym equipment scanner and interactive machine library. Snap a photo or upload an image to instantly identify gym machines, see target muscles, and view seat and pin setup guidance.
+          </p>
+        </header>
+        <section>
+          <h2 style="font-size:16px;font-weight:700;margin:0 0 8px;color:#ffffff;">37-Machine Gym Equipment Library</h2>
+          <p style="font-size:13px;line-height:1.5;color:#9ca3af;margin:0 0 10px;">
+            Browse strength and cardio equipment across Chest, Back, Legs, Shoulders, Arms, Core, and Cable Stations—including Chest Press, Incline Smith Machine, Barbell Bench Press, Leg Press, Lat Pulldown, Seated Cable Row, and more.
+          </p>
+          <ul style="font-size:13px;line-height:1.6;color:#cbd5e1;padding-left:18px;margin:0;">
+            <li>Instant AI camera and photo upload machine identification</li>
+            <li>Target primary and secondary muscle breakdowns</li>
+            <li>Step-by-step setup, seat adjustments, and common mistake cues</li>
+          </ul>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
